@@ -1,6 +1,79 @@
 <ion-content [fullscreen]="true">
+<table border="1">
+    <tr>
+        <th>ISBN</th>
+        <th>Titulo</th>
+        <th>Categoria</th>
+        <th>Ações</th>
+    </tr>
 
-    <ion-button color="secondary">Teste</ion-button>
+    <ng-container *ngFor="let livro of this.livros">
+        <tr>
+            <td>{{livro.isbn}}</td>
+            <td>{{livro.titulo}}</td>
+            <td>
+                <ion-card>
+                    
+                    <ng-container *ngFor=" let cat of livro.categoria">
+                    <ion-label>{{cat.nome}}</ion-label>
+                </ng-container>
+            </ion-card>
+                
+            </td>
+            <td>
+                <ion-button>
+                    <ion-icon name="trash-outline"></ion-icon>
+                </ion-button>
+                <ion-button>
+                    <ion-icon name="create-outline"></ion-icon>
+                </ion-button>
+            </td>
+        </tr>
+
+    </ng-container>
+</table>
+
+
+<br>
+
+<table border="1">
+    <tr>
+        <th>Codigo</th>
+        <th>nome</th>
+        <th>Preço</th>
+        <th>Tipo</th>
+        <th>Ações</th>
+    </tr>
+
+    <ng-container *ngFor="let produto of this.produtos">
+        <tr>
+            <td>{{produto.codigo}}</td>
+            <td>{{produto.nome}}</td>
+            <td>{{produto.preco}}</td>
+            <td>
+                <ion-card>
+                    
+                    <ng-container *ngFor="let tip of produtos.tipo">
+                    <ion-label>{{tip.nome1}}</ion-label>
+                </ng-container>
+            </ion-card>
+                
+            </td>
+            <td>
+                <ion-button>
+                    <ion-icon name="trash-outline"></ion-icon>
+                </ion-button>
+                <ion-button>
+                    <ion-icon name="create-outline"></ion-icon>
+                </ion-button>
+            </td>
+        </tr>
+
+    </ng-container>
+</table>
+
+
     
+
     
 </ion-content>
