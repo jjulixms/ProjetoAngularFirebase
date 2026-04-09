@@ -11,18 +11,17 @@ import { Router } from '@angular/router';
   styleUrls: ['home.page.scss'],
 })
 export class HomePage {
-
-  pokemon:any = {
-    nome: null,
-    poder: null
-  };
-
-  constructor( 
-    public crudService: CrudService
-  ){ }
-
-  enviar() {
-    this.crudService.insert(this.pokemon, 'pokemons');
+  veiculo: any = {
+    modelo: null,
+    marca: null,
+    cor: null
   }
 
+  concessionaria: any = [];
+
+  adicionar(){
+  this.concessionaria.push([{...this.veiculo}]);
+  console.log(this.concessionaria)
+  }
 }
+
